@@ -1,12 +1,23 @@
-# React + Vite
+Области хранения данных:
+- база данных на json-server
+- BFF(посредник между сервером и клиентом)
+- редакс стор
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Сущности приложения:
+- пользователь: БД(список пользователь), BFF(сессия текущего), стор(отображение в браузере)
+- роль пользователя: БД(список ролей), BFF(сессия пользователя с ролью), стор(использование на клиенте)
+- карточки: БД(список карточек), стор(отображение в браузере)
 
-Currently, two official plugins are available:
+Таблицы БД:
+- пользователи - users: id / login / password / role_id
+- роли - roles: id / name
+- карточки - cards: id / title / price / image_url / description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Схема состояния на BFF:
+- сессия текущего пользователя: login / password / role
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Схема для редакс стора (на клиенте):
+- user: id / login / roleId
+- cards: массив cards: id / title / price / image_url
+- card: id / title / price / image_url / description
+- users: массив user: id / login / role
