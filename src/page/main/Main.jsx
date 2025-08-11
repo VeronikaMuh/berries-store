@@ -16,7 +16,7 @@ const MainContainer = ({ className }) => {
 					justifyContent="none"
 					flexDirection="column"
 				>
-					<Title marginBottom="150px">Все ягоды</Title>
+					<Title marginBottom="50px">Все ягоды</Title>
 					<ul className="products-list">
 						{products.map((product) => (
 							<li key={product.id}>
