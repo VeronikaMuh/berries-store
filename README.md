@@ -11,13 +11,13 @@
 Таблицы БД:
 - пользователи - users: id / login / password / role_id
 - роли - roles: id / name
-- карточки - cards: id / title / price / image_url / description
+- карточки - products: id / title / price / image_url / description
 
 Схема состояния на BFF:
 - сессия текущего пользователя: login / password / role
 
 Схема для редакс стора (на клиенте):
 - user: id / login / roleId
-- cards: массив cards: id / title / price / image_url
-- card: id / title / price / image_url / description
+- products: массив products: id / title / price / image_url
+- product: id / title / price / image_url / description
 - users: массив user: id / login / role
