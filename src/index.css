@@ -18,6 +18,12 @@
 	background-color: var(--light-pink);
 }
 
+html,
+body,
+#root {
+	height: 100%;
+}
+
 /* Reset and base styles  */
 * {
 	margin: 0px;

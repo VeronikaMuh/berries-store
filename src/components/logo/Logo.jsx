@@ -1,14 +1,15 @@
+import { Link } from 'react-router-dom';
 import { LogoImg } from '../../imageComponents';
 import styled from 'styled-components';
 const LogoContainer = ({ className }) => {
 	return (
-		<div className={className}>
+		<Link className={className} to="/">
 			<LogoImg />
 			<div>
 				<div>BERRIES STORE</div>
 				<p>самые лучшие ягоды во вселенной</p>
 			</div>
-		</div>
+		</Link>
 	);
 };
 
@@ -16,6 +17,8 @@ export const Logo = styled(LogoContainer)`
 	display: flex;
 	align-items: center;
 	gap: 0 10px;
+	color: var(--black);
+	text-decoration: none;
 
 	div {
 		display: flex;

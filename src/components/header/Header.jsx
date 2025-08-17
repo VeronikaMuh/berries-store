@@ -4,6 +4,7 @@ import { Button } from '../button/Button';
 import { Logo } from '../logo/Logo';
 import { Input } from '../input/Input';
 import { UserImg, CartImg } from '../../imageComponents';
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 const HeaderContainer = ({ className }) => {
 	return (
@@ -13,10 +14,12 @@ const HeaderContainer = ({ className }) => {
 					<Logo />
 					<Input />
 					<div className="group_buttons">
-						<Button border="solid 1px var(--bright-pink)">
-							<UserImg />
-							<div>Войти</div>
-						</Button>
+						<Link to="/login">
+							<Button border="solid 1px var(--bright-pink)">
+								<UserImg />
+								<div>Войти</div>
+							</Button>
+						</Link>
 						<Button
 							color="var(--white)"
 							fontWeight="800"
@@ -38,11 +41,12 @@ const HeaderContainer = ({ className }) => {
 };
 
 export const Header = styled(HeaderContainer)`
+	top: 0;
+	position: fixed;
+	height: 110px;
+	width: 1300px;
 	background-color: var(--white);
-	border-bottom: 1px solid var(--light-gray);
-	border-radius: 10px;
-	border-bottom-right-radius: 0;
-	border-bottom-left-radius: 0;
+	box-shadow: 0px 5px 10px 2px rgba(34, 60, 80, 0.2);
 
 	.group_buttons {
 		display: flex;

@@ -62,8 +62,7 @@ export const ProductCard = styled(ProductCardContainer)`
 
 	.btn-add-product {
 		position: relative;
-		transition: all 0.2s ease-in-out;
-
+		
 		&::before,
 		&::after {
 			content: '';
@@ -90,7 +89,6 @@ export const ProductCard = styled(ProductCardContainer)`
 	.btn-add-product:hover {
 		background-color: var(--bright-pink);
 		color: var(--white);
-		transform: scale(1.05); // Микроскопическое увеличение
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); // Тень
+		
 	}
 `;

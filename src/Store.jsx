@@ -1,14 +1,24 @@
 import { Routes, Route } from 'react-router-dom';
-import { Header } from './components';
+import { Footer, Header } from './components';
 import { Main } from './page';
 import styled from 'styled-components';
 
-const StoreContainer = ({ className }) => {
+const AppColumn = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 1300px;
+	min-height: 100%;
+	margin: 0 auto;
+	background-color: var(--white);
+`;
+
+export const Store = () => {
 	const Content = styled.div`
-		
+		padding: 120px 0;
 	`;
 	return (
-		<div className={className}>
+		<AppColumn>
 			<Header />
 			<Content>
 				<Routes>
@@ -21,10 +31,7 @@ const StoreContainer = ({ className }) => {
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Content>
-		</div>
+			<Footer />
+		</AppColumn>
 	);
 };
-
-export const Store = styled(StoreContainer)`
-	padding: 20px 20px;
-`;

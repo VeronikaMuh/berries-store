@@ -12,7 +12,7 @@ const MainContainer = ({ className }) => {
 				</Wrapper>
 				<Wrapper
 					paddingTop="0"
-					paddingBottom="200px"
+					paddingBottom="0"
 					justifyContent="none"
 					flexDirection="column"
 				>
@@ -31,7 +31,6 @@ const MainContainer = ({ className }) => {
 };
 
 export const Main = styled(MainContainer)`
-	background-color: var(--white);
 	.products-list {
 		gap: 50px;
 		width: 100%;
