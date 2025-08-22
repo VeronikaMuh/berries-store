@@ -5,26 +5,26 @@ const WeatherComponents = ({className}) => {
 	const apiKey = 'C2PWGRMXE6YCJZ3YFRQSZ8GUX';
 	const city = 'Краснодар';
 
-	useEffect(() => {
-		fetch(
-			`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?unitGroup=metric&include=current&key=${apiKey}&contentType=json`,
-		)
-			.then((res) => res.json())
-			.then((data) => {
-				setTemp(Math.round(data.currentConditions.temp));
-			})
-			.catch((err) => {
-				console.error('Ошибка получения данных погоды:', err.message);
-			});
-	}, []);
+	// useEffect(() => {
+	// 	fetch(
+	// 		`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?unitGroup=metric&include=current&key=${apiKey}&contentType=json`,
+	// 	)
+	// 		.then((res) => res.json())
+	// 		.then((data) => {
+	// 			setTemp(Math.round(data.currentConditions.temp));
+	// 		})
+	// 		.catch((err) => {
+	// 			console.error('Ошибка получения данных погоды:', err.message);
+	// 		});
+	// }, []);
 
-	return (
-		<div className={className}>
-			<div>
-				{city}, температура {temp}°C
-			</div>
-		</div>
-	);
+	// return (
+	// 	<div className={className}>
+	// 		<div>
+	// 			{city}, температура {temp}°C
+	// 		</div>
+	// 	</div>
+	// );
 };
 
 export const Weather = styled(WeatherComponents)`

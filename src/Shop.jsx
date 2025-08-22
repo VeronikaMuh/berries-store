@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { Footer, Header } from './components';
-import { Main } from './page';
+import { Authorization, Main } from './page';
 import styled from 'styled-components';
 
 const AppColumn = styled.div`
@@ -13,7 +13,7 @@ const AppColumn = styled.div`
 	background-color: var(--white);
 `;
 
-export const Store = () => {
+export const Shop = () => {
 	const Content = styled.div`
 		padding: 120px 0;
 	`;
@@ -23,7 +23,7 @@ export const Store = () => {
 			<Content>
 				<Routes>
 					<Route path="/" element={<Main />} />
-					<Route path="/login" element={<div>Авторизация</div>} />
+					<Route path="/login" element={<Authorization/>} />
 					<Route path="/register" element={<div>Регистрация</div>} />
 					<Route path="/users" element={<div>Пользователи</div>} />
 					<Route path="/cart" element={<div>Корзина</div>} />

@@ -1,27 +1,21 @@
-import { LoopImg } from '../../imageComponents';
+import { forwardRef } from 'react';
 import styled from 'styled-components';
-const InputContainer = ({ className }) => {
+
+const InputContainer = forwardRef(({ className, placeholder, ...props }, ref) => {
 	return (
 		<div className={className}>
-			<input type="text" placeholder="Поиск ягоды..." />
-			<LoopImg />
+			<input type="text" placeholder={placeholder} {...props} ref={ref} />
 		</div>
 	);
-};
+});
 
 export const Input = styled(InputContainer)`
-	position: relative;
-	width: 50%;
-
 	input {
 		width: 100%;
-		background-color: var(--transparent-pink);
 		height: 50px;
-		border-radius: 30px;
-		padding: 10px 40px;
-		color: var(--bright-pink);
-	}
-	input::placeholder {
-		color: var(--bright-pink);
-	}
+		border: ${({ border = '2px solid var(--light-pink);' }) => border};
+		padding: ${({ padding = '10px' }) => padding};
+		color: ${({ color = 'var(--black)' }) => color};
+		border-radius: ${({ borderRadius = '10px' }) => borderRadius};
+		background-color: ${({ backgroundColor = 'var(--white)' }) => backgroundColor};
 `;

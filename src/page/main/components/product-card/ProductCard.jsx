@@ -68,6 +68,8 @@ export const ProductCard = styled(ProductCardContainer)`
 			content: '';
 			position: absolute;
 
+			top: 19px;
+			left: 25px;
 			transform: translate(-50%, -50%);
 			width: 12px;
 			height: 2px;

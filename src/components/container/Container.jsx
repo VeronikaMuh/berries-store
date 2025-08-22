@@ -4,9 +4,10 @@ const ContainerContainer = ({ children, className }) => {
 };
 
 export const Container = styled(ContainerContainer)`
-	max-width: 3264px;
-	margin-left: auto;
-	margin-right: auto;
-	padding-left: 33px;
-	padding-right: 33px;
+	margin-top: ${({ marginTop = '0' }) => marginTop};
+	max-width: ${({ maxWidth = '3264px' }) => maxWidth};
+	margin-left: ${({ marginLeft = 'auto' }) => marginLeft};
+	margin-right: ${({ marginRight = 'auto' }) => marginRight};
+	padding-left: ${({paddingLeft = '33px'}) => paddingLeft};
+	padding-right: ${({paddingRight = '33px'}) => paddingRight};
 `;

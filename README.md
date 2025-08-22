@@ -17,7 +17,7 @@
 - сессия текущего пользователя: login / password / role
 
 Схема для редакс стора (на клиенте):
-- user: id / login / roleId
+- user: id / login / roleId / session
 - products: массив products: id / title / price / image_url
 - product: id / title / price / image_url / description
 - users: массив user: id / login / role

@@ -5,6 +5,8 @@ const WrapperContainer = ({ children, className }) => {
 
 export const Wrapper = styled(WrapperContainer)`
 	display: flex;
+	background-color: #fff;
+	margin: ${({ margin }) => margin};
 	padding-top: ${({ paddingTop }) => paddingTop};
 	padding-bottom: ${({ paddingBottom }) => paddingBottom};
 	flex-direction: ${({ flexDirection = 'none' }) => flexDirection};

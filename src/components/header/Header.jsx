@@ -1,25 +1,49 @@
+import { Link } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
 import { Container } from '../container/Container';
 import { Wrapper } from '../wrapper/Wrapper';
 import { Button } from '../button/Button';
 import { Logo } from '../logo/Logo';
 import { Input } from '../input/Input';
-import { UserImg, CartImg } from '../../imageComponents';
-import { Link } from 'react-router-dom';
+import { UserImg, CartImg, LoopImg } from '../../imageComponents';
+import { selectUserRole, selectUserLogin, selectUserSession } from '../../selectors';
+import { ROLE } from '../../constants';
+import { logout } from '../../actions';
 import styled from 'styled-components';
 const HeaderContainer = ({ className }) => {
+	const dispatch = useDispatch();
+	const roleId = useSelector(selectUserRole);
+	const login = useSelector(selectUserLogin);
+	const session = useSelector(selectUserSession);
+
 	return (
 		<div className={className}>
 			<Container>
-				<Wrapper paddingTop="23px" paddingBottom="23px">
+				<Wrapper paddingTop="23px" paddingBottom="23px" flexDirection="row">
 					<Logo />
-					<Input />
+					<div className="input-wrapper">
+						<LoopImg />
+						<Input
+							backgroundColor="var(--transparent-pink)"
+							borderRadius="30px"
+							placeholder="Поиск ягоды"
+							color="var(--bright-pink)"
+							padding="0 40px"
+							border="none"
+						/>
+					</div>
 					<div className="group_buttons">
-						<Link to="/login">
-							<Button border="solid 1px var(--bright-pink)">
-								<UserImg />
-								<div>Войти</div>
-							</Button>
-						</Link>
+						<Button border="solid 1px var(--bright-pink)">
+							<UserImg />
+							{roleId === ROLE.GUEST ? (
+								<Link className='btn-enter' to="/login">Войти</Link>
+							) : (
+								<div onClick={() => dispatch(logout(session))}>
+									Выйти {login}
+								</div>
+							)}
+						</Button>
+
 						<Button
 							color="var(--white)"
 							fontWeight="800"
@@ -72,5 +96,14 @@ export const Header = styled(HeaderContainer)`
 		display: flex;
 		align-items: center;
 		gap: 0 10px;
+	}
+
+	.input-wrapper {
+		position: relative;
+		width: 40%;
+	}
+
+	.btn-enter {
+		color: var(--bright-pink);
 	}
 `;

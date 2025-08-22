@@ -1,10 +1,14 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { Store } from './Store';
+import { Provider } from 'react-redux';
+import { store } from './store';
+import { Shop } from './Shop';
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
 	<BrowserRouter>
-		<Store />
+		<Provider store={store}>
+			<Shop />
+		</Provider>
 	</BrowserRouter>,
 );
