@@ -5,7 +5,7 @@ import { Wrapper } from '../wrapper/Wrapper';
 import { Button } from '../button/Button';
 import { Logo } from '../logo/Logo';
 import { Input } from '../input/Input';
-import { UserImg, CartImg, LoopImg } from '../../imageComponents';
+import { UserImg, CartImg, LoopImg, PenImg, SettingImg } from '../../imageComponents';
 import { selectUserRole, selectUserLogin, selectUserSession } from '../../selectors';
 import { ROLE } from '../../constants';
 import { logout } from '../../actions';
@@ -15,7 +15,7 @@ const HeaderContainer = ({ className }) => {
 	const roleId = useSelector(selectUserRole);
 	const login = useSelector(selectUserLogin);
 	const session = useSelector(selectUserSession);
-
+	console.log(roleId);
 	return (
 		<div className={className}>
 			<Container>
@@ -36,7 +36,9 @@ const HeaderContainer = ({ className }) => {
 						<Button border="solid 1px var(--bright-pink)">
 							<UserImg />
 							{roleId === ROLE.GUEST ? (
-								<Link className='btn-enter' to="/login">Войти</Link>
+								<Link className="btn-enter" to="/login">
+									Войти
+								</Link>
 							) : (
 								<div onClick={() => dispatch(logout(session))}>
 									Выйти {login}
@@ -44,19 +46,37 @@ const HeaderContainer = ({ className }) => {
 							)}
 						</Button>
 
-						<Button
-							color="var(--white)"
-							fontWeight="800"
-							borderRadius="30px"
-							gap="0 0"
-							backgroundColor="var(--bright-pink)"
-						>
-							<div className="amount_money">520 ₽</div>
-							<div className="amount_products">
-								<CartImg />
-								<div>3</div>
-							</div>
-						</Button>
+						{roleId === ROLE.READER || roleId === ROLE.GUEST ? (
+							<Button
+								color="var(--white)"
+								fontWeight="800"
+								borderRadius="30px"
+								gap="0 0"
+								backgroundColor="var(--bright-pink)"
+							>
+								<div className="amount_money">520 ₽</div>
+								<div className="amount_products">
+									<CartImg />
+									<div>3</div>
+								</div>
+							</Button>
+						) : (
+							<>
+								<Button
+									color="var(--white)"
+									fontWeight="600"
+									borderRadius="30px"
+									gap="0 7px"
+									backgroundColor="var(--bright-pink)"
+								>
+									<PenImg />
+									Создать
+								</Button>
+								<Button>
+									<SettingImg />
+								</Button>
+							</>
+						)}
 					</div>
 				</Wrapper>
 			</Container>
