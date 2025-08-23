@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import * as yup from 'yup';
 import { useDispatch, useStore, useSelector } from 'react-redux';
 import { Link, Navigate } from 'react-router-dom';
@@ -9,6 +9,7 @@ import { server } from '../../bff';
 import { setUser } from '../../actions';
 import { selectUserRole } from '../../selectors';
 import styled from 'styled-components';
+import { useResetForm } from '../../hooks';
 import { ROLE } from '../../constants';
 
 const authorizationFormSchema = yup.object().shape({
@@ -44,23 +45,11 @@ const AuthorizationContainer = ({ className }) => {
 		resolver: yupResolver(authorizationFormSchema),
 	});
 
-	const store = useStore();
 	const dispatch = useDispatch();
 	const roleId = useSelector(selectUserRole);
 	const [serverError, setServerError] = useState(null);
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let prevWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (currentWasLogout !== prevWasLogout) {
-				reset();
-			}
-		});
-	}, [reset, store]);
+	useResetForm(reset)
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, res }) => {
@@ -73,10 +62,6 @@ const AuthorizationContainer = ({ className }) => {
 	};
 	const formError = errors?.login?.message || errors?.password?.message;
 	const errorMesage = formError || serverError;
-
-	const ErrorMessage = styled.div`
-		color: var(--gray);
-	`;
 
 	if (roleId !== ROLE.GUEST) {
 		return <Navigate to="/" />;
@@ -105,7 +90,7 @@ const AuthorizationContainer = ({ className }) => {
 							onChange: () => setServerError(null),
 						})}
 					/>
-					{errorMesage && <ErrorMessage>{errorMesage}</ErrorMessage>}
+					{errorMesage && <div className="error">{errorMesage}</div>}
 					<Button
 						disabled={!!formError}
 						backgroundColor="var(--bright-pink)"
@@ -140,5 +125,9 @@ export const Authorization = styled(AuthorizationContainer)`
 
 	.register-link {
 		color: var(--black);
+	}
+
+	.error {
+		color: gray;
 	}
 `;

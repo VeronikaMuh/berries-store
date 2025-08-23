@@ -10,4 +10,4 @@ export const addUser = (login, password) =>
 			password,
 			role_id: 2,
 		}),
-	});
+	}).then((createdUser) => createdUser.json());
