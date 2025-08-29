@@ -5,6 +5,7 @@ const TitleContainer = ({ className, children }) => {
 
 export const Title = styled(TitleContainer)`
 	& {
+		color: ${({ color = 'var(--black)' }) => color};
 		font-size: 32px;
 		font-weight: 800;
 		line-height: 44px;

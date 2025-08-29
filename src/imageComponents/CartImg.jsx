@@ -37,5 +37,5 @@ const CartImgContainer = ({ className }) => {
 
 export const CartImg = styled(CartImgContainer)`
 	display: flex;
-    align-items: center;
+	align-items: center;
 `;

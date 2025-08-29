@@ -33,18 +33,21 @@ const HeaderContainer = ({ className }) => {
 						/>
 					</div>
 					<div className="group_buttons">
-						<Button border="solid 1px var(--bright-pink)">
-							<UserImg />
-							{roleId === ROLE.GUEST ? (
-								<Link className="btn-enter" to="/login">
+						{roleId === ROLE.GUEST ? (
+							<Link className="btn-enter" to="/login">
+								<Button border="solid 1px var(--bright-pink)">
+									<UserImg />
 									Войти
-								</Link>
-							) : (
-								<div onClick={() => dispatch(logout(session))}>
-									Выйти {login}
-								</div>
-							)}
-						</Button>
+								</Button>
+							</Link>
+						) : (
+							<Button
+								border="solid 1px var(--bright-pink)"
+								onClick={() => dispatch(logout(session))}
+							>
+								Выйти {login}
+							</Button>
+						)}
 
 						{roleId === ROLE.READER || roleId === ROLE.GUEST ? (
 							<Button
@@ -72,9 +75,12 @@ const HeaderContainer = ({ className }) => {
 									<PenImg />
 									Создать
 								</Button>
-								<Button>
-									<SettingImg />
-								</Button>
+
+								<Link to="/users">
+									<Button boxShadow="0px 5px 10px 2px rgba(34, 60, 80, 0.2)">
+										<SettingImg />
+									</Button>
+								</Link>
 							</>
 						)}
 					</div>

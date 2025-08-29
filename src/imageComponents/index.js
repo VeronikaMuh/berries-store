@@ -5,3 +5,5 @@ export * from './CartImg.jsx';
 export * from './ArrowsImg.jsx';
 export * from './PenImg.jsx';
 export * from './SettingImg.jsx';
+export * from './Bookmark.jsx';
+export * from './TashImg.jsx';

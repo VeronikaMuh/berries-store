@@ -1,7 +1,9 @@
 import styled from 'styled-components';
-const ButtonContainer = ({ className, children }) => {
-	return <button className={className}>{children}</button>;
-};
+const ButtonContainer = ({ className, children, ...props }) => (
+	<button className={className} {...props}>
+		{children}
+	</button>
+);
 
 export const Button = styled(ButtonContainer)`
 	display: flex;
@@ -21,6 +23,7 @@ export const Button = styled(ButtonContainer)`
 	cursor: ${({ cursor = 'pointer', disabled }) => (disabled ? 'not-allowed' : cursor)};
 	background-color: ${({ backgroundColor = 'var(--white)', disabled }) =>
 		disabled ? 'var(--transparent-pink)' : backgroundColor};
+	box-shadow: ${({ boxShadow = 'none' }) => boxShadow};
 	&:hover {
 		transform: scale(1.05); // Микроскопическое увеличение
 		box-shadow: 0px 5px 10px 2px rgba(34, 60, 80, 0.2);
