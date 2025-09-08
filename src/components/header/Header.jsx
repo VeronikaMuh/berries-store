@@ -15,7 +15,7 @@ const HeaderContainer = ({ className }) => {
 	const roleId = useSelector(selectUserRole);
 	const login = useSelector(selectUserLogin);
 	const session = useSelector(selectUserSession);
-	console.log(roleId);
+
 	return (
 		<div className={className}>
 			<Container>
@@ -50,19 +50,21 @@ const HeaderContainer = ({ className }) => {
 						)}
 
 						{roleId === ROLE.READER || roleId === ROLE.GUEST ? (
-							<Button
-								color="var(--white)"
-								fontWeight="800"
-								borderRadius="30px"
-								gap="0 0"
-								backgroundColor="var(--bright-pink)"
-							>
-								<div className="amount_money">520 ₽</div>
-								<div className="amount_products">
-									<CartImg />
-									<div>3</div>
-								</div>
-							</Button>
+							<Link to="/cart">
+								<Button
+									color="var(--white)"
+									fontWeight="800"
+									borderRadius="30px"
+									gap="0 0"
+									backgroundColor="var(--bright-pink)"
+								>
+									<div className="amount_money">520 ₽</div>
+									<div className="amount_products">
+										<CartImg />
+										<div>3</div>
+									</div>
+								</Button>
+							</Link>
 						) : (
 							<>
 								<Button
@@ -92,6 +94,7 @@ const HeaderContainer = ({ className }) => {
 
 export const Header = styled(HeaderContainer)`
 	top: 0;
+	z-index: 1000;
 	position: fixed;
 	height: 110px;
 	width: 1300px;

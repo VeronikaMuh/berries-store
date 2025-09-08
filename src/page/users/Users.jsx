@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useServerRequest } from '../../hooks';
-import { Title, Container, Content, Button } from '../../components';
+import { Title, Container, Content } from '../../components';
 import { UserRow } from './components';
 import styled from 'styled-components';
 import { ROLE } from '../../constants';

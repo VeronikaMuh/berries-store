@@ -1,1 +1,1 @@
-export const CATEGORIES = ['Все', 'Лесные', 'Садовые'];
+export const CATEGORIES = ['Все', 'Лесная', 'Садовая'];

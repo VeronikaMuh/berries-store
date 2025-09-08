@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 const ButtonContainer = ({ className, children, ...props }) => (
-	<button className={className} {...props}>
+	<button type='submit' className={className} {...props}>
 		{children}
 	</button>
 );

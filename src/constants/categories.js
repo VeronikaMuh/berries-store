@@ -1,1 +1,5 @@
-export const CATEGORIES = ['Все', 'Лесные', 'Садовые'];
+export const CATEGORIES = {
+	ALL: 'Все',
+	TREE: 'Лесная',
+	GRASS: 'Садовая',
+};

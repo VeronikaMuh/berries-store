@@ -8,6 +8,7 @@ import {
 	register,
 	fetchRoles,
 	fetchUsers,
+	fetchProducts,
 	updateUserRole,
 	removeUser,
 } from './operations';
@@ -18,6 +19,7 @@ export const server = {
 	register,
 	fetchRoles,
 	fetchUsers,
+	fetchProducts,
 	updateUserRole,
 	removeUser,
 };
