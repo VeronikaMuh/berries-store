@@ -3,6 +3,7 @@ import { CATEGORIES } from '../constants';
 const initialProductsState = {
 	products: [],
 	selectedCategory: CATEGORIES.ALL,
+	sortOrder: 'none',
 };
 
 export const productsReducer = (state = initialProductsState, action) => {
@@ -16,6 +17,11 @@ export const productsReducer = (state = initialProductsState, action) => {
 			return {
 				...state,
 				selectedCategory: action.payload,
+			};
+		case ACTION_TYPE.SET_SORT_ORDER:
+			return {
+				...state,
+				sortOrder: action.payload,
 			};
 
 		default:

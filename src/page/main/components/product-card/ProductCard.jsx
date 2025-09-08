@@ -8,7 +8,7 @@ const ProductCardContainer = ({ product, className }) => {
 			</div>
 			<div className="product_card_title">{product.title}</div>
 			<div className="product_card_price_and_button">
-				<div className="product_card_price">{product.price} ₽</div>
+				<div className="product_card_price">{Number(product.price)} ₽</div>
 				<Button
 					className="btn-add-product"
 					width="150px"
@@ -62,7 +62,7 @@ export const ProductCard = styled(ProductCardContainer)`
 
 	.btn-add-product {
 		position: relative;
-		
+
 		&::before,
 		&::after {
 			content: '';
@@ -91,6 +91,5 @@ export const ProductCard = styled(ProductCardContainer)`
 	.btn-add-product:hover {
 		background-color: var(--bright-pink);
 		color: var(--white);
-		
 	}
 `;

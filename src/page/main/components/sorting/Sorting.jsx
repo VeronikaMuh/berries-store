@@ -1,7 +1,15 @@
+import { useDispatch } from 'react-redux';
+import { setSortOrder } from '../../../../actions';
 import { Button } from '../../../../components';
 import { ArrowsImg } from '../../../../imageComponents';
 import styled from 'styled-components';
+
 const SortingContainer = ({ className }) => {
+	const dispatch = useDispatch();
+
+	const handleSort = (order) => {
+		dispatch(setSortOrder(order));
+	};
 	return (
 		<div className={className}>
 			<Button
@@ -17,10 +25,10 @@ const SortingContainer = ({ className }) => {
 
 			<ul className="popup-menu">
 				<li>
-					<a href="#">По возрастанию</a>
+					<button onClick={() => handleSort('asc')}>По возрастанию</button>
 				</li>
 				<li>
-					<a href="#">По убыванию</a>
+					<button onClick={() => handleSort('desc')}>По убыванию</button>
 				</li>
 			</ul>
 		</div>
@@ -54,7 +62,7 @@ export const Sorting = styled(SortingContainer)`
 		-moz-box-shadow: 0px 5px 10px 2px rgba(34, 60, 80, 0.2);
 		transition: visibility 0s linear 0.3s, opacity 0.3s linear;
 		-webkit-box-shadow: 0px 5px 10px 2px rgba(34, 60, 80, 0.2);
-		li a {
+		li button {
 			display: block;
 			padding: 10px 14px;
 			color: var(--black);
