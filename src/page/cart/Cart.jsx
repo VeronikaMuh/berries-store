@@ -1,8 +1,14 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { selectCart } from '../../selectors';
 import { Button, Container, Title } from '../../components';
 import { CartImg, Cross, TrashImg } from '../../imageComponents';
 import styled from 'styled-components';
+import { removeFromCart } from '../../actions';
 
 const CartContainer = ({ className }) => {
+	const cart = useSelector(selectCart);
+	const dispatch = useDispatch();
+	console.log(cart);
 	return (
 		<Container marginTop="100px" maxWidth="820px" paddingRight="0" paddingLeft="0">
 			<div className={className}>
@@ -16,58 +22,28 @@ const CartContainer = ({ className }) => {
 						<div>Очистить корзину</div>
 					</button>
 				</div>
-				<ul className="products-list">
-					<li className="product-item">
-						<img
-							src="https://t3.ftcdn.net/jpg/01/70/77/20/360_F_170772019_VZ9jPr6AgLJcbsKHJoRY2Tzu913AxZwI.jpg"
-							width="100px"
-						/>
-						<div className="product-title">Барбарис</div>
-						<div className="product-number">
-							<button className="btn">-</button>
-							<div>2</div>
-							<button className="btn">+</button>
-						</div>
-						<div className="product-price">359₽</div>
-						<button className="btn btn-cros">
-							<Cross />
-						</button>
-					</li>
-
-					<li className="product-item">
-						<img
-							src="https://img.joomcdn.net/c8621d53021ee103c289b980a0e5bf0fc8ccbf7d_1024_1024.jpeg"
-							width="100px"
-						/>
-						<div className="product-title">Смородина</div>
-						<div className="product-number">
-							<button className="btn">-</button>
-							<div>1</div>
-							<button className="btn">+</button>
-						</div>
-						<div className="product-price">560₽</div>
-						<button className="btn btn-cros">
-							<Cross />
-						</button>
-					</li>
-
-					<li className="product-item">
-						<img
-							src="https://img.freepik.com/premium-photo/gooseberry-berries-close-up-white-background_275805-6.jpg?semt=ais_hybrid"
-							width="100px"
-						/>
-						<div className="product-title">Крыжовник</div>
-						<div className="product-number">
-							<button className="btn">-</button>
-							<div>3</div>
-							<button className="btn">+</button>
-						</div>
-						<div className="product-price">890₽</div>
-						<button className="btn btn-cros">
-							<Cross />
-						</button>
-					</li>
-				</ul>
+				{cart && (
+					<ul className="products-list">
+						{cart.map((product) => (
+							<li className="product-item">
+								<img src={product.imageUrl} width="100px" />
+								<div className="product-title">{product.title}</div>
+								<div className="product-number">
+									<button className="btn">-</button>
+									<div>2</div>
+									<button className="btn">+</button>
+								</div>
+								<div className="product-price">{product.price}</div>
+								<button
+									onClick={() => dispatch(removeFromCart(product.id))}
+									className="btn btn-cros"
+								>
+									<Cross />
+								</button>
+							</li>
+						))}
+					</ul>
+				)}
 				<div className="cart-footer">
 					<div className="products-number">Всего ягод: 3шт</div>
 					<div className="products-price">
@@ -113,7 +89,7 @@ export const Cart = styled(CartContainer)`
 			display: flex;
 			align-items: center;
 			text-decoration: none;
-            color: var(--bright-pink);
+			color: var(--bright-pink);
 		}
 		button:hover {
 			text-decoration: underline;

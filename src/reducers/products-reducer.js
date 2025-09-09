@@ -4,6 +4,7 @@ const initialProductsState = {
 	products: [],
 	selectedCategory: CATEGORIES.ALL,
 	sortOrder: 'none',
+	cart: [],
 };
 
 export const productsReducer = (state = initialProductsState, action) => {
@@ -23,6 +24,16 @@ export const productsReducer = (state = initialProductsState, action) => {
 				...state,
 				sortOrder: action.payload,
 			};
+		case ACTION_TYPE.ADD_TO_CART:
+			return {
+				...state,
+				cart: [...state.cart, action.payload],
+			};
+		case ACTION_TYPE.REMOVE_FROM_CART:
+			return {
+				...state,
+				cart: state.cart.filter((item) => item.id !== action.payload),
+			}
 
 		default:
 			return state;

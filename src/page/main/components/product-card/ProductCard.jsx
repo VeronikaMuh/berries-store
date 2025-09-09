@@ -1,6 +1,14 @@
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../../../../actions';
 import { Button } from '../../../../components';
 import styled from 'styled-components';
 const ProductCardContainer = ({ product, className }) => {
+	const dispatch = useDispatch();
+
+	const handleAddToCart = () => {
+		dispatch(addToCart(product))
+	}
+
 	return (
 		<div className={className}>
 			<div className="product_card_img">
@@ -10,6 +18,7 @@ const ProductCardContainer = ({ product, className }) => {
 			<div className="product_card_price_and_button">
 				<div className="product_card_price">{Number(product.price)} ₽</div>
 				<Button
+					onClick={handleAddToCart}
 					className="btn-add-product"
 					width="150px"
 					height="40px"
