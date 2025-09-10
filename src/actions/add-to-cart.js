@@ -1,5 +1,5 @@
 import { ACTION_TYPE } from './action-type';
 export const addToCart = (product) => ({
 	type: ACTION_TYPE.ADD_TO_CART,
-	payload: product,
+	payload: {...product, quantity: 1},
 });

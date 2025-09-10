@@ -1,13 +1,25 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { selectCart } from '../../selectors';
+import { incrementQuantity, decrementQuantity } from '../../actions';
 import { Button, Container, Title } from '../../components';
 import { CartImg, Cross, TrashImg } from '../../imageComponents';
+import { selectCart } from '../../selectors';
 import styled from 'styled-components';
 import { removeFromCart } from '../../actions';
 
 const CartContainer = ({ className }) => {
 	const cart = useSelector(selectCart);
 	const dispatch = useDispatch();
+
+	const getTotalPrice = () => {
+		return cart.reduce(
+			(total, item) => total + Number(item.price) * item.quantity,
+			0,
+		);
+	};
+
+	const getTotalQuantity = () => {
+		return cart.reduce((total, item) => total + item.quantity, 0);
+	};
 	console.log(cart);
 	return (
 		<Container marginTop="100px" maxWidth="820px" paddingRight="0" paddingLeft="0">
@@ -29,11 +41,27 @@ const CartContainer = ({ className }) => {
 								<img src={product.imageUrl} width="100px" />
 								<div className="product-title">{product.title}</div>
 								<div className="product-number">
-									<button className="btn">-</button>
-									<div>2</div>
-									<button className="btn">+</button>
+									<button
+										onClick={() =>
+											dispatch(decrementQuantity(product.id))
+										}
+										className="btn"
+									>
+										-
+									</button>
+									<div>{product.quantity}</div>
+									<button
+										onClick={() =>
+											dispatch(incrementQuantity(product.id))
+										}
+										className="btn"
+									>
+										+
+									</button>
 								</div>
-								<div className="product-price">{product.price}</div>
+								<div className="product-price">
+									{Number(product.price) * product.quantity} ₽
+								</div>
 								<button
 									onClick={() => dispatch(removeFromCart(product.id))}
 									className="btn btn-cros"
@@ -45,9 +73,9 @@ const CartContainer = ({ className }) => {
 					</ul>
 				)}
 				<div className="cart-footer">
-					<div className="products-number">Всего ягод: 3шт</div>
+					<div className="products-number">Всего ягод: {getTotalQuantity()} шт</div>
 					<div className="products-price">
-						Сумма заказа: <span>1079₽</span>
+						Сумма заказа: <span>{getTotalPrice()} ₽</span>
 					</div>
 				</div>
 				<div className="cart-buttons">

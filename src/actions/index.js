@@ -6,3 +6,5 @@ export * from './set-products';
 export * from './set-sort-order';
 export * from './add-to-cart';
 export * from './remove-from-cart';
+export * from './increment-quantity';
+export * from './decrement-quantity';
