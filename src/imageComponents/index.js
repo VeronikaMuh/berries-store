@@ -7,4 +7,4 @@ export * from './PenImg.jsx';
 export * from './SettingImg.jsx';
 export * from './Bookmark.jsx';
 export * from './TrashImg.jsx';
-export * from './Cross.jsx';
+export * from './CrossImg.jsx';

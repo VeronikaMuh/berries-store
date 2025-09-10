@@ -1,12 +1,18 @@
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
+import { useCartCalculations } from '../../hooks';
 import { Container } from '../container/Container';
 import { Wrapper } from '../wrapper/Wrapper';
 import { Button } from '../button/Button';
 import { Logo } from '../logo/Logo';
 import { Input } from '../input/Input';
 import { UserImg, CartImg, LoopImg, PenImg, SettingImg } from '../../imageComponents';
-import { selectUserRole, selectUserLogin, selectUserSession } from '../../selectors';
+import {
+	selectUserRole,
+	selectUserLogin,
+	selectUserSession,
+	selectCart,
+} from '../../selectors';
 import { ROLE } from '../../constants';
 import { logout } from '../../actions';
 import styled from 'styled-components';
@@ -15,6 +21,8 @@ const HeaderContainer = ({ className }) => {
 	const roleId = useSelector(selectUserRole);
 	const login = useSelector(selectUserLogin);
 	const session = useSelector(selectUserSession);
+	const cart = useSelector(selectCart);
+	const { totalPrice, totalQuantity } = useCartCalculations(cart);
 
 	return (
 		<div className={className}>
@@ -58,10 +66,10 @@ const HeaderContainer = ({ className }) => {
 									gap="0 0"
 									backgroundColor="var(--bright-pink)"
 								>
-									<div className="amount_money">520 ₽</div>
+									<div className="amount_money">{totalPrice} ₽</div>
 									<div className="amount_products">
 										<CartImg />
-										<div>3</div>
+										<div>{totalQuantity}</div>
 									</div>
 								</Button>
 							</Link>

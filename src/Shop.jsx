@@ -27,6 +27,7 @@ export const Shop = () => {
 					<Route path="/register" element={<Registration />} />
 					<Route path="/users" element={<Users />} />
 					<Route path="/cart" element={<Cart />} />
+					<Route path="/сheckout" element={<div>Checkout</div>} />
 					<Route path="/product" element={<div>Новый продукт</div>} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>

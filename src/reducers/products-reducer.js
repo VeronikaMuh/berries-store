@@ -69,6 +69,12 @@ export const productsReducer = (state = initialProductsState, action) => {
 					)
 					.filter((item) => item.quantity > 0),
 			};
+		case ACTION_TYPE.CLEAR_CART:
+			return {
+				...state,
+				cart: [],
+			};
+
 		default:
 			return state;
 	}

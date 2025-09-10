@@ -8,3 +8,4 @@ export * from './add-to-cart';
 export * from './remove-from-cart';
 export * from './increment-quantity';
 export * from './decrement-quantity';
+export * from './clear-cart';

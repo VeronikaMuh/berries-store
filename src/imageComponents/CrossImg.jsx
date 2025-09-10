@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-const CrossContainer = () => {
+const CrossImgContainer = () => {
 	return (
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
@@ -17,4 +17,4 @@ const CrossContainer = () => {
 		</svg>
 	);
 };
-export const Cross = styled(CrossContainer)``;
+export const CrossImg = styled(CrossImgContainer)``;
