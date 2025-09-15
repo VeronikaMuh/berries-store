@@ -1,21 +1,26 @@
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectUserRole } from '../../../../selectors';
 import { clearCart } from '../../../../actions';
 import { Title } from '../../../../components';
 import { CartImg, TrashImg } from '../../../../imageComponents';
 import styled from 'styled-components';
-const CartHeaderContainer = ({ className, selectUserRole }) => {
+const CartHeaderContainer = ({ className }) => {
 	const dispatch = useDispatch();
+	const roleId = useSelector(selectUserRole);
 	return (
 		<div className={className}>
-			<div className="cart-title">
-				<CartImg color="var(--black)" width="30px" height="30px" />
-				<Title>Корзина</Title>
-			</div>
-			{!selectUserRole && (
-				<button onClick={() => dispatch(clearCart())}>
-					<TrashImg />
-					<div>Очистить корзину</div>
-				</button>
+			{roleId !== 3 && (
+				<>
+					<div className="cart-title">
+						<CartImg color="var(--black)" width="30px" height="30px" />
+						<Title>Корзина</Title>
+					</div>
+
+					<button onClick={() => dispatch(clearCart())}>
+						<TrashImg />
+						<div>Очистить корзину</div>
+					</button>
+				</>
 			)}
 		</div>
 	);
@@ -26,7 +31,7 @@ export const CartHeader = styled(CartHeaderContainer)`
 	align-items: center;
 	padding-bottom: 33px;
 	justify-content: space-between;
-	border-bottom: 1px solid var(--light-pink);
+
 	button {
 		gap: 10px;
 		display: flex;

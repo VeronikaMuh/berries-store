@@ -2,6 +2,7 @@ import { useSelector } from 'react-redux';
 import { Container } from '../../components';
 import { selectCart, selectUserRole } from '../../selectors';
 import { CartHeader, ProductsList, CartFooter, CartButtons } from './components';
+import { EmptyShoppingCart, GuestCartMessage } from './components/page';
 import styled from 'styled-components';
 
 const CartContainer = ({ className }) => {
@@ -12,20 +13,20 @@ const CartContainer = ({ className }) => {
 	return (
 		<Container marginTop="100px" maxWidth="820px" paddingRight="0" paddingLeft="0">
 			<div className={className}>
-				<CartHeader selectUserRole={selectUserRole} />
 				{isGuet ? (
-					<div>
-						Войдите в аккаунт или зарегестри руйтесь, чтобы увидеть корзину
-					</div>
-				) : cart && cart.length > 0 ? (
-					<ProductsList cart={cart} />
+					<GuestCartMessage />
 				) : (
-					<div>Корзина пуста</div>
-				)}
-				{!isGuet && (
 					<>
-						<CartFooter cart={cart} />
-						<CartButtons cart={cart} />
+						{cart && cart.length > 0 ? (
+							<>
+								<CartHeader />
+								<ProductsList cart={cart} />
+								<CartFooter cart={cart} />
+								<CartButtons cart={cart} />
+							</>
+						) : (
+							<EmptyShoppingCart />
+						)}
 					</>
 				)}
 			</div>
