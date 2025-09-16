@@ -2,13 +2,14 @@ import styled from 'styled-components';
 const TrashImgContainer = ({ className }) => (
 	<div className={className}>
 		<svg
+			className="trash-img "
 			width="18px"
 			height="18px"
 			viewBox="0 0 16 16"
 			xmlns="http://www.w3.org/2000/svg"
 			fill="none"
 		>
-			<g fill="#000000">
+			<g fill="#fffff">
 				<path d="M6.25 6a.75.75 0 01.75.75v5.5a.75.75 0 01-1.5 0v-5.5A.75.75 0 016.25 6zM10.5 6.75a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5z" />
 
 				<path
@@ -21,4 +22,13 @@ const TrashImgContainer = ({ className }) => (
 	</div>
 );
 
-export const TrashImg = styled(TrashImgContainer)``;
+export const TrashImg = styled(TrashImgContainer)`
+	display: flex;
+	align-items: center;
+
+	.trash-img {
+		g {
+			fill: ${({ color = 'var(--white)' }) => color};
+		}
+	}
+`;

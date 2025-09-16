@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../../../../actions';
 import { Button } from '../../../../components';
@@ -6,13 +7,15 @@ const ProductCardContainer = ({ product, className }) => {
 	const dispatch = useDispatch();
 
 	const handleAddToCart = () => {
-		dispatch(addToCart(product))
-	}
+		dispatch(addToCart(product));
+	};
 
 	return (
 		<div className={className}>
 			<div className="product_card_img">
-				<img src={product.imageUrl} alt="" />
+				<Link to="/product">
+					<img src={product.imageUrl} alt="" />
+				</Link>
 			</div>
 			<div className="product_card_title">{product.title}</div>
 			<div className="product_card_price_and_button">

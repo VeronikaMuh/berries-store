@@ -8,3 +8,4 @@ export * from './SettingImg.jsx';
 export * from './Bookmark.jsx';
 export * from './TrashImg.jsx';
 export * from './CrossImg.jsx';
+export * from './Scissors.jsx';

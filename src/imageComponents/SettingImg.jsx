@@ -1,7 +1,7 @@
 import styled from 'styled-components';
-const SettingImgContainer = () => {
+const SettingImgContainer = ({ className }) => {
 	return (
-		<div>
+		<div className={className}>
 			<svg
 				width="35px"
 				height="37px"

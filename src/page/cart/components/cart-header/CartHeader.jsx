@@ -17,7 +17,7 @@ const CartHeaderContainer = ({ className }) => {
 					</div>
 
 					<button onClick={() => dispatch(clearCart())}>
-						<TrashImg />
+						<TrashImg color="var(--bright-pink)" />
 						<div>Очистить корзину</div>
 					</button>
 				</>

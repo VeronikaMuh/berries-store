@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { Footer, Header } from './components';
-import { Authorization, Cart, Main, Registration, Users } from './page';
+import { Authorization, Cart, Main, Product, Registration, Users } from './page';
 import styled from 'styled-components';
 
 const AppColumn = styled.div`
@@ -28,7 +28,7 @@ export const Shop = () => {
 					<Route path="/users" element={<Users />} />
 					<Route path="/cart" element={<Cart />} />
 					<Route path="/сheckout" element={<div>Checkout</div>} />
-					<Route path="/product" element={<div>Новый продукт</div>} />
+					<Route path="/product" element={<Product />} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Content>
