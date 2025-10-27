@@ -1,31 +1,35 @@
-import styled from 'styled-components';
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { loadProductAsync } from '../../actions';
+import { useServerRequest } from '../../hooks';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectProduct } from '../../selectors';
 import { Button, Container, Title } from '../../components';
-import { CartImg, ScissorsImg, TrashImg } from '../../imageComponents';
+import { ScissorsImg, TrashImg } from '../../imageComponents';
+import styled from 'styled-components';
 
 const ProductContainer = ({ className }) => {
+	const product = useSelector(selectProduct);
+
+	const params = useParams();
+
+	const requestServer = useServerRequest();
+	const dispatch = useDispatch();
+
+	useEffect(() => {
+		dispatch(loadProductAsync(requestServer, params.id))
+		// .then((productData) => {
+		// 	setError(productData.error);
+		// 	setIsLoading(false);
+		},[dispatch, requestServer, params.id]);
+
 	return (
 		<Container marginTop="100px" maxWidth="1020px" paddingRight="0" paddingLeft="0">
 			<div className={className}>
-				<img
-					className="product-image"
-					width="400px"
-					src="https://i.pinimg.com/736x/08/d0/7d/08d07d62296bcbc5b10ec575fa87d7ec.jpg"
-					alt="product"
-				/>
+				<img className="product-image" width="400px" src={product.imageUrl || null} />
 				<div className="content">
-					<Title>Облепиха</Title>
-					<div className="content-text">
-						Витамин C. Помогает организму бороться с инфекциями, снижает
-						длительность простудных заболеваний и укрепляет иммунную
-						систему.Витамин E. Способствует улучшению состояния кожи и волос:
-						помогает сохранить упругость кожи, защищает её от вредного
-						воздействия внешних факторов, стимулирует рост волос.  Омега-3 и
-						омега-6 жирные кислоты. Необходимы для нормальной работы сердца,
-						сосудов и нервной системы. Флавоноиды и антиоксиданты. Помогают
-						бороться с воспалениями и защищают клетки от повреждений.
-						Клетчатка и биоактивные вещества. Улучшают моторику кишечника,
-						защищают слизистую оболочку и нормализуют пищеварение.
-					</div>
+					<Title>{product.title}</Title>
+					<div className="content-text">{product.description}</div>
 					<div className="group-content-buttons">
 						<Button
 							color="var(--white)"
@@ -59,7 +63,15 @@ const ProductContainer = ({ className }) => {
 
 export const Product = styled(ProductContainer)`
 	display: flex;
-	justify-content: space-between;
+	gap: 0 40px;
+
+	.product-image {
+		width: 400px; 
+		height: 400px;
+		object-fit: cover; 
+		object-position: center;
+	
+	}
 
 	.content {
 		display: flex;

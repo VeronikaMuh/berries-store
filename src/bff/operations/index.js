@@ -6,3 +6,4 @@ export * from './fetch-users';
 export * from './update-user-role';
 export * from './remove-user';
 export * from './fetch-products';
+export * from './fetch-product';

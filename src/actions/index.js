@@ -9,3 +9,5 @@ export * from './remove-from-cart';
 export * from './increment-quantity';
 export * from './decrement-quantity';
 export * from './clear-cart';
+export * from './set-product-data';
+export * from './load-product-async';

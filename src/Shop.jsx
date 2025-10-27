@@ -28,7 +28,7 @@ export const Shop = () => {
 					<Route path="/users" element={<Users />} />
 					<Route path="/cart" element={<Cart />} />
 					<Route path="/сheckout" element={<div>Checkout</div>} />
-					<Route path="/product" element={<Product />} />
+					<Route path="/product/:id" element={<Product />} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Content>

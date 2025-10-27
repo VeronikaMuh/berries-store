@@ -12,12 +12,13 @@ const ProductCardContainer = ({ product, className }) => {
 
 	return (
 		<div className={className}>
-			<div className="product_card_img">
-				<Link to="/product">
+			<Link to={`/product/${product.id}`}>
+				<div className="product_card_img">
 					<img src={product.imageUrl} alt="" />
-				</Link>
-			</div>
-			<div className="product_card_title">{product.title}</div>
+				</div>
+
+				<div className="product_card_title">{product.title}</div>
+			</Link>
 			<div className="product_card_price_and_button">
 				<div className="product_card_price">{Number(product.price)} ₽</div>
 				<Button
@@ -58,6 +59,7 @@ export const ProductCard = styled(ProductCardContainer)`
 		font-size: 20px;
 		font-weight: 800;
 		text-align: center;
+		color: var(--black);
 	}
 
 	.product_card_price_and_button {
@@ -70,6 +72,7 @@ export const ProductCard = styled(ProductCardContainer)`
 	.product_card_price {
 		font-size: 20px;
 		font-weight: 800;
+		color: var(--black);
 	}
 
 	.btn-add-product {
