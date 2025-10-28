@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
-import { Container, Title, Button } from '../../../../../components';
-import loginImage from '../../../../../assets/image/web-account-login.png';
+import { Container, Title, Button } from '../../components';
+import loginImage from '../../assets/image/web-account-login.png';
 import styled from 'styled-components';
 
-const GuestCartMessageContainer = ({ className }) => {
+const AdapterPageContainer = ({ className, namePage }) => {
 	const navigate = useNavigate();
 	return (
 		<div className={className}>
@@ -11,7 +11,7 @@ const GuestCartMessageContainer = ({ className }) => {
 				<Title color="var(--gray)">Войдите в аккаут 😕</Title>
 				<p className="message-text">
 					Вероятней всего, вы не зашли на свою страницу. Для того, чтобы открыть
-					раздел корзины, войдите или зарегестрируйтесь.
+					раздел {namePage}, войдите или зарегестрируйтесь.
 				</p>
 				<img
 					className="message-image"
@@ -34,7 +34,7 @@ const GuestCartMessageContainer = ({ className }) => {
 	);
 };
 
-export const GuestCartMessage = styled(GuestCartMessageContainer)`
+export const AdapterPage = styled(AdapterPageContainer)`
 	display: flex;
 	flex-direction: column;
 	align-items: center;

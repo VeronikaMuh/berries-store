@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Container, Title, Button } from '../../../../../components';
-import emptyCartImage from '../../../../../assets/image/shopping-cart-colour.png';
+import shoppingCart from '../../../../../assets/image/shopping-cart-colour.png'
 import styled from 'styled-components';
 
 const EmptyShoppingCartContainer = ({ className }) => {
@@ -15,7 +15,7 @@ const EmptyShoppingCartContainer = ({ className }) => {
 				<img
 					className="message-image"
 					width="400px"
-					src={emptyCartImage}
+					src={shoppingCart}
 					alt="login"
 				/>
 

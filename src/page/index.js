@@ -4,3 +4,4 @@ export * from './registration/Registration.jsx';
 export * from './users/Users.jsx';
 export * from './cart/Cart.jsx';
 export * from './product/Product.jsx';
+export * from './adapter-page/AdapterPage.jsx';

@@ -1,62 +1,78 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { loadProductAsync } from '../../actions';
 import { useServerRequest } from '../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectProduct } from '../../selectors';
-import { Button, Container, Title } from '../../components';
+import { Button, Container, Title, Error } from '../../components';
 import { ScissorsImg, TrashImg } from '../../imageComponents';
+import { selectUserRole } from '../../selectors';
 import styled from 'styled-components';
+import { AdapterPage } from '../adapter-page/AdapterPage';
 
 const ProductContainer = ({ className }) => {
+	const [error, setError] = useState();
 	const product = useSelector(selectProduct);
-
 	const params = useParams();
-
+	const roleId = useSelector(selectUserRole);
+	const isGuet = roleId === 1 || roleId === 2
 	const requestServer = useServerRequest();
 	const dispatch = useDispatch();
 
 	useEffect(() => {
-		dispatch(loadProductAsync(requestServer, params.id))
-		// .then((productData) => {
-		// 	setError(productData.error);
-		// 	setIsLoading(false);
-		},[dispatch, requestServer, params.id]);
+		dispatch(loadProductAsync(requestServer, params.id)).then((productData) => {
+			setError(productData.error);
+		});
+	}, [dispatch, requestServer, params.id]);
 
 	return (
 		<Container marginTop="100px" maxWidth="1020px" paddingRight="0" paddingLeft="0">
-			<div className={className}>
-				<img className="product-image" width="400px" src={product.imageUrl || null} />
-				<div className="content">
-					<Title>{product.title}</Title>
-					<div className="content-text">{product.description}</div>
-					<div className="group-content-buttons">
-						<Button
-							color="var(--white)"
-							type="submit"
-							backgroundColor="var(--bright-pink)"
-						>
-							Добавить в корзину за 799₽
-						</Button>
-						<Button
-							color="var(--white)"
-							type="submit"
-							backgroundColor="var(--bright-pink)"
-						>
-							<ScissorsImg />
-							Редактировать
-						</Button>
-						<Button
-							color="var(--white)"
-							type="submit"
-							backgroundColor="var(--bright-pink)"
-						>
-							<TrashImg />
-							Удалить
-						</Button>
-					</div>
-				</div>
-			</div>
+			{error ? (
+				<Error error={error} />
+			) : (
+				<>
+					{isGuet ? (
+						<div className={className}>
+							<img
+								className="product-image"
+								width="400px"
+								src={product.imageUrl || null}
+							/>
+							<div className="content">
+								<Title>{product.title}</Title>
+								<div className="content-text">{product.description}</div>
+								<div className="group-content-buttons">
+									<Button
+										color="var(--white)"
+										type="submit"
+										backgroundColor="var(--bright-pink)"
+									>
+										Добавить в корзину за 799₽
+									</Button>
+									<Button
+										color="var(--white)"
+										type="submit"
+										backgroundColor="var(--bright-pink)"
+									>
+										<ScissorsImg />
+										Редактировать
+									</Button>
+									<Button
+										color="var(--white)"
+										type="submit"
+										backgroundColor="var(--bright-pink)"
+									>
+										<TrashImg />
+										Удалить
+									</Button>
+								</div>
+							</div>
+						</div>
+					) : (
+						<AdapterPage />
+					)}
+				</>
+			)}
 		</Container>
 	);
 };
@@ -66,11 +82,10 @@ export const Product = styled(ProductContainer)`
 	gap: 0 40px;
 
 	.product-image {
-		width: 400px; 
+		width: 400px;
 		height: 400px;
-		object-fit: cover; 
+		object-fit: cover;
 		object-position: center;
-	
 	}
 
 	.content {
