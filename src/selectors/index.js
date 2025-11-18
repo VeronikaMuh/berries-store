@@ -6,3 +6,7 @@ export * from './select-category';
 export * from './select-sort-order';
 export * from './select-cart';
 export * from './select-product';
+export * from './select-modal-is-open';
+export * from './select-modal-on-cancel';
+export * from './select-modal-on-confirm';
+export * from './select-modal-text';

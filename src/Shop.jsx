@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import { Footer, Header } from './components';
+import { Footer, Header, Modal } from './components';
 import { Authorization, Cart, Main, Product, Registration, Users } from './page';
 import styled from 'styled-components';
 
@@ -33,6 +33,7 @@ export const Shop = () => {
 				</Routes>
 			</Content>
 			<Footer />
+			<Modal />
 		</AppColumn>
 	);
 };

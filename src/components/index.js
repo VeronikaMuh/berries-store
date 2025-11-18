@@ -8,3 +8,4 @@ export * from './title/Title';
 export * from './footer/Footer';
 export * from './content/Content';
 export * from './error/Error';
+export * from './modal/Modal';

@@ -7,7 +7,7 @@ import { selectProduct } from '../../selectors';
 import { Button, Container, Title, Error } from '../../components';
 import { ScissorsImg, TrashImg } from '../../imageComponents';
 import { selectUserRole } from '../../selectors';
-import { removeProductAsync } from '../../actions';
+import { removeProductAsync, CLOSE_MODAL, openModal } from '../../actions';
 import { AdapterPage } from '../adapter-page/AdapterPage';
 import styled from 'styled-components';
 
@@ -28,7 +28,19 @@ const ProductContainer = ({ className }) => {
 	}, [dispatch, requestServer, params.id]);
 
 	const onProductRemove = (id) => {
-		dispatch(removeProductAsync(requestServer, id)).then(() => navigate('/'));
+		dispatch(
+			openModal({
+				text: 'Вы дествительно хотите удалить этот товар?',
+				// on confirm - при подтверждении
+				onConfirm: () => {
+					dispatch(removeProductAsync(requestServer, id)).then(() =>
+						navigate('/'),
+					);
+					dispatch(CLOSE_MODAL);
+				},
+				onCancel: () => dispatch(CLOSE_MODAL),
+			}),
+		);
 	};
 
 	return (
