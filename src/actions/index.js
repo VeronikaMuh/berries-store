@@ -11,3 +11,4 @@ export * from './decrement-quantity';
 export * from './clear-cart';
 export * from './set-product-data';
 export * from './load-product-async';
+export * from './remove-product-async';

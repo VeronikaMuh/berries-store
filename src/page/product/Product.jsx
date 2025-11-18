@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { loadProductAsync } from '../../actions';
 import { useServerRequest } from '../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,23 +7,29 @@ import { selectProduct } from '../../selectors';
 import { Button, Container, Title, Error } from '../../components';
 import { ScissorsImg, TrashImg } from '../../imageComponents';
 import { selectUserRole } from '../../selectors';
-import styled from 'styled-components';
+import { removeProductAsync } from '../../actions';
 import { AdapterPage } from '../adapter-page/AdapterPage';
+import styled from 'styled-components';
 
 const ProductContainer = ({ className }) => {
 	const [error, setError] = useState();
 	const product = useSelector(selectProduct);
 	const params = useParams();
 	const roleId = useSelector(selectUserRole);
-	const isGuet = roleId === 1 || roleId === 2
+	const isGuet = roleId === 0 || roleId === 1 || roleId === 2;
 	const requestServer = useServerRequest();
 	const dispatch = useDispatch();
+	const navigate = useNavigate();
 
 	useEffect(() => {
 		dispatch(loadProductAsync(requestServer, params.id)).then((productData) => {
 			setError(productData.error);
 		});
 	}, [dispatch, requestServer, params.id]);
+
+	const onProductRemove = (id) => {
+		dispatch(removeProductAsync(requestServer, id)).then(() => navigate('/'));
+	};
 
 	return (
 		<Container marginTop="100px" maxWidth="1020px" paddingRight="0" paddingLeft="0">
@@ -61,6 +67,7 @@ const ProductContainer = ({ className }) => {
 										color="var(--white)"
 										type="submit"
 										backgroundColor="var(--bright-pink)"
+										onClick={() => onProductRemove(params.id)}
 									>
 										<TrashImg />
 										Удалить
@@ -69,7 +76,7 @@ const ProductContainer = ({ className }) => {
 							</div>
 						</div>
 					) : (
-						<AdapterPage />
+						<AdapterPage namePage="продукта" />
 					)}
 				</>
 			)}

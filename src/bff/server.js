@@ -12,6 +12,7 @@ import {
 	fetchProducts,
 	updateUserRole,
 	removeUser,
+	removeProduct,
 } from './operations';
 
 export const server = {
@@ -24,4 +25,5 @@ export const server = {
 	fetchProducts,
 	updateUserRole,
 	removeUser,
+	removeProduct,
 };
