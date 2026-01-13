@@ -18,4 +18,7 @@ export const Input = styled(InputContainer)`
 		color: ${({ color = 'var(--black)' }) => color};
 		border-radius: ${({ borderRadius = '10px' }) => borderRadius};
 		background-color: ${({ backgroundColor = 'var(--white)' }) => backgroundColor};
+		&:focus {
+			border-color: var(--bright-pink);
+		}
 `;

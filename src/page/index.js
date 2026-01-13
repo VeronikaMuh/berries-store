@@ -5,3 +5,4 @@ export * from './users/Users.jsx';
 export * from './cart/Cart.jsx';
 export * from './product/Product.jsx';
 export * from './adapter-page/AdapterPage.jsx';
+export * from './product-form/ProductForm.jsx';

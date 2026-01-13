@@ -7,3 +7,5 @@ export * from './delete-user';
 export * from './get-products';
 export * from './get-product';
 export * from './delete-product';
+export * from './add-product';
+export * from './update-product';

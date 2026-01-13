@@ -14,3 +14,4 @@ export * from './load-product-async';
 export * from './remove-product-async';
 export * from './open-modal';
 export * from './close-modal';
+export * from './save-product-async';

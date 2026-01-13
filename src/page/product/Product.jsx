@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { loadProductAsync } from '../../actions';
+import {
+	loadProductAsync,
+	removeProductAsync,
+	CLOSE_MODAL,
+	openModal,
+} from '../../actions';
 import { useServerRequest } from '../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectProduct } from '../../selectors';
-import { Button, Container, Title, Error } from '../../components';
+import { Container, Title, Error, Button } from '../../components';
 import { ScissorsImg, TrashImg } from '../../imageComponents';
 import { selectUserRole } from '../../selectors';
-import { removeProductAsync, CLOSE_MODAL, openModal } from '../../actions';
 import { AdapterPage } from '../adapter-page/AdapterPage';
 import styled from 'styled-components';
 
@@ -59,7 +63,7 @@ const ProductContainer = ({ className }) => {
 							<div className="content">
 								<Title>{product.title}</Title>
 								<div className="content-text">{product.description}</div>
-								<div className="group-content-buttons">
+								<div className="group-buttons">
 									<Button
 										color="var(--white)"
 										type="submit"
@@ -71,6 +75,7 @@ const ProductContainer = ({ className }) => {
 										color="var(--white)"
 										type="submit"
 										backgroundColor="var(--bright-pink)"
+										onClick={() => navigate(`/product/${product.id}/edit`)}
 									>
 										<ScissorsImg />
 										Редактировать
@@ -79,7 +84,7 @@ const ProductContainer = ({ className }) => {
 										color="var(--white)"
 										type="submit"
 										backgroundColor="var(--bright-pink)"
-										onClick={() => onProductRemove(params.id)}
+										onClick={() => onProductRemove(product.id)}
 									>
 										<TrashImg />
 										Удалить
@@ -119,8 +124,7 @@ export const Product = styled(ProductContainer)`
 		line-height: 24px;
 		color: #666666;
 	}
-
-	.group-content-buttons {
+	.group-buttons {
 		display: flex;
 		gap: 10px;
 	}
