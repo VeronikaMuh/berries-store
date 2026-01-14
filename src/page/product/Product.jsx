@@ -5,6 +5,7 @@ import {
 	removeProductAsync,
 	CLOSE_MODAL,
 	openModal,
+	addToCart,
 } from '../../actions';
 import { useServerRequest } from '../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
@@ -14,6 +15,7 @@ import { ScissorsImg, TrashImg } from '../../imageComponents';
 import { selectUserRole } from '../../selectors';
 import { AdapterPage } from '../adapter-page/AdapterPage';
 import styled from 'styled-components';
+import { ROLE } from '../../constants';
 
 const ProductContainer = ({ className }) => {
 	const [error, setError] = useState();
@@ -47,6 +49,10 @@ const ProductContainer = ({ className }) => {
 		);
 	};
 
+	const handleAddToCart = () => {
+		dispatch(addToCart(product));
+	};
+
 	return (
 		<Container marginTop="100px" maxWidth="1020px" paddingRight="0" paddingLeft="0">
 			{error ? (
@@ -64,31 +70,45 @@ const ProductContainer = ({ className }) => {
 								<Title>{product.title}</Title>
 								<div className="content-text">{product.description}</div>
 								<div className="group-buttons">
-									<Button
-										color="var(--white)"
-										type="submit"
-										backgroundColor="var(--bright-pink)"
-									>
-										Добавить в корзину за 799₽
-									</Button>
-									<Button
-										color="var(--white)"
-										type="submit"
-										backgroundColor="var(--bright-pink)"
-										onClick={() => navigate(`/product/${product.id}/edit`)}
-									>
-										<ScissorsImg />
-										Редактировать
-									</Button>
-									<Button
-										color="var(--white)"
-										type="submit"
-										backgroundColor="var(--bright-pink)"
-										onClick={() => onProductRemove(product.id)}
-									>
-										<TrashImg />
-										Удалить
-									</Button>
+									{roleId === ROLE.ADMIN ||
+									roleId === ROLE.MODERATOR ? (
+										<>
+											<Button
+												color="var(--white)"
+												type="submit"
+												backgroundColor="var(--bright-pink)"
+												onClick={() =>
+													navigate(
+														`/product/${product.id}/edit`,
+													)
+												}
+											>
+												<ScissorsImg />
+												Редактировать
+											</Button>
+
+											<Button
+												color="var(--white)"
+												type="submit"
+												backgroundColor="var(--bright-pink)"
+												onClick={() =>
+													onProductRemove(product.id)
+												}
+											>
+												<TrashImg />
+												Удалить
+											</Button>
+										</>
+									) : (
+										<Button
+											onClick={handleAddToCart}
+											color="var(--white)"
+											type="submit"
+											backgroundColor="var(--bright-pink)"
+										>
+											Добавить в корзину за {product.price}₽
+										</Button>
+									)}
 								</div>
 							</div>
 						</div>
