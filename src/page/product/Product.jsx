@@ -118,7 +118,7 @@ const ProductContainer = ({ className }) => {
 				</>
 			)}
 		</Container>
-	);
+	)
 };
 
 export const Product = styled(ProductContainer)`

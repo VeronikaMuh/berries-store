@@ -2,7 +2,12 @@ import { useState, useEffect, useMemo } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { setProducts } from '../../actions';
 import { useServerRequest } from '../../hooks';
-import { selectCategory, selectProducts, selectSortOrder } from '../../selectors';
+import {
+	selectCategory,
+	selectProducts,
+	selectSearchValue,
+	selectSortOrder,
+} from '../../selectors';
 import { CATEGORIES } from '../../constants';
 import { Container, Wrapper, Title } from '../../components';
 import { Categories, Sorting, ProductCard } from './components';
@@ -13,6 +18,7 @@ const MainContainer = ({ className }) => {
 	const products = useSelector(selectProducts);
 	const sortOrder = useSelector(selectSortOrder);
 	const selectedCategory = useSelector(selectCategory);
+	const searchValue = useSelector(selectSearchValue);
 	const [errorMessage, setErrorMessage] = useState(null);
 
 	useEffect(() => {
@@ -35,15 +41,24 @@ const MainContainer = ({ className }) => {
 	};
 
 	const filteredProducts = useMemo(() => {
-		if (selectedCategory === CATEGORIES.ALL) {
-			return sortProductByPrice(products, sortOrder);
+		let result = products;
+
+		// Фильтр по категории
+		if (selectedCategory !== CATEGORIES.ALL) {
+			result = result.filter((product) => product.category === selectCategory);
 		}
-	
-		const filteredByCategory = products.filter(
-			(product) => product.category === selectedCategory,
-		);
-		return sortProductByPrice(filteredByCategory, sortOrder);
-	}, [products, selectedCategory, sortOrder]);
+
+		if (searchValue.trim() !== '') {
+			const searchLower = searchValue.toLowerCase().trim();
+			result = result.filter((product) =>
+				product.title.toLowerCase().includes(searchLower),
+			);
+		}
+
+		return sortProductByPrice(result, sortOrder);
+	}, [products, selectedCategory, sortOrder, searchValue]);
+
+	const isEmpty = filteredProducts.length === 0;
 
 	return (
 		<div className={className}>
@@ -59,13 +74,22 @@ const MainContainer = ({ className }) => {
 					flexDirection="column"
 				>
 					<Title marginBottom="50px">Все ягоды</Title>
-					<ul className="products-list">
-						{filteredProducts.map((product) => (
-							<li key={product.id}>
-								<ProductCard product={product} />
-							</li>
-						))}
-					</ul>
+
+					{isEmpty ? (
+						<div className="no-products">
+							<Title color="var(--gray)">
+								К сожалению, по вашему запросу ничего не найдено
+							</Title>
+						</div>
+					) : (
+						<ul className="products-list">
+							{filteredProducts.map((product) => (
+								<li key={product.id}>
+									<ProductCard product={product} />
+								</li>
+							))}
+						</ul>
+					)}
 				</Wrapper>
 			</Container>
 		</div>
@@ -79,5 +103,10 @@ export const Main = styled(MainContainer)`
 		margin: auto;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	}
+	.no-products {
+		width: 100%;
+		text-align: center;
+		margin-top: 50px;
 	}
 `;

@@ -12,9 +12,10 @@ import {
 	selectUserLogin,
 	selectUserSession,
 	selectCart,
+	selectSearchValue,
 } from '../../selectors';
 import { ROLE } from '../../constants';
-import { logout } from '../../actions';
+import { logout, setSearchValue } from '../../actions';
 import styled from 'styled-components';
 const HeaderContainer = ({ className }) => {
 	const dispatch = useDispatch();
@@ -22,7 +23,12 @@ const HeaderContainer = ({ className }) => {
 	const login = useSelector(selectUserLogin);
 	const session = useSelector(selectUserSession);
 	const cart = useSelector(selectCart);
+	const searchValue = useSelector(selectSearchValue);
 	const { totalPrice, totalQuantity } = useCartCalculations(cart);
+
+	const handleSearchChange = (e) => {
+		dispatch(setSearchValue(e.target.value));
+	};
 
 	return (
 		<div className={className}>
@@ -32,6 +38,8 @@ const HeaderContainer = ({ className }) => {
 					<div className="input-wrapper">
 						<LoopImg />
 						<Input
+							value={searchValue}
+							onChange={handleSearchChange}
 							backgroundColor="var(--transparent-pink)"
 							borderRadius="30px"
 							placeholder="Поиск ягоды"
