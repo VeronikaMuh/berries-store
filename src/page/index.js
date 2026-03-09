@@ -6,3 +6,4 @@ export * from './cart/Cart.jsx';
 export * from './product/Product.jsx';
 export * from './adapter-page/AdapterPage.jsx';
 export * from './product-form/ProductForm.jsx';
+// export * from './new-product/NewProduct.jsx';

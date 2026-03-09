@@ -45,7 +45,7 @@ const MainContainer = ({ className }) => {
 
 		// Фильтр по категории
 		if (selectedCategory !== CATEGORIES.ALL) {
-			result = result.filter((product) => product.category === selectCategory);
+			result = result.filter((product) => product.category === selectedCategory);
 		}
 
 		if (searchValue.trim() !== '') {
@@ -63,17 +63,21 @@ const MainContainer = ({ className }) => {
 	return (
 		<div className={className}>
 			<Container error={errorMessage}>
-				<Wrapper paddingTop="40px" paddingBottom="40px">
-					<Categories />
-					<Sorting />
-				</Wrapper>
+				{!(searchValue.trim() && isEmpty) && (
+					<Wrapper paddingTop="40px" paddingBottom="40px">
+						<Categories />
+						<Sorting />
+					</Wrapper>
+				)}
 				<Wrapper
 					paddingTop="0"
 					paddingBottom="0"
 					justifyContent="none"
 					flexDirection="column"
 				>
-					<Title marginBottom="50px">Все ягоды</Title>
+					{!(searchValue.trim() && isEmpty) && (
+						<Title marginBottom="50px">Все ягоды</Title>
+					)}
 
 					{isEmpty ? (
 						<div className="no-products">
@@ -107,6 +111,5 @@ export const Main = styled(MainContainer)`
 	.no-products {
 		width: 100%;
 		text-align: center;
-		margin-top: 50px;
 	}
 `;

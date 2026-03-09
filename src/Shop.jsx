@@ -23,7 +23,7 @@ const AppColumn = styled.div`
 
 export const Shop = () => {
 	const Content = styled.div`
-		padding: 120px 0;
+		padding-bottom: 50px;
 	`;
 	return (
 		<AppColumn>
