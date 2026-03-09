@@ -40,7 +40,7 @@ export const productsReducer = (state = initialProductsState, action) => {
 			} else {
 				return {
 					...state,
-					cart: [...state.cart, action.payload],
+					cart: [...state.cart, { ...action.payload, quantity: 1 }],
 				};
 			}
 

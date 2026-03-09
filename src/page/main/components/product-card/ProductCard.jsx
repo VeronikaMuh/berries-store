@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from '../../../../actions';
 import { Button } from '../../../../components';
 import styled from 'styled-components';
+import { selectCart } from '../../../../selectors';
 const ProductCardContainer = ({ product, className }) => {
 	const dispatch = useDispatch();
+
+	const cart = useSelector(selectCart);
+
+	const quantityInCart = cart
+		.filter((item) => item.id === product.id)
+		.reduce((sum, item) => sum + item.quantity, 0);
 
 	const handleAddToCart = () => {
 		dispatch(addToCart(product));
@@ -31,6 +38,7 @@ const ProductCardContainer = ({ product, className }) => {
 				>
 					<span></span>
 					Добавить
+					{quantityInCart > 0 && <Badge>{quantityInCart}</Badge>}
 				</Button>
 			</div>
 		</div>
@@ -107,4 +115,21 @@ export const ProductCard = styled(ProductCardContainer)`
 		background-color: var(--bright-pink);
 		color: var(--white);
 	}
+`;
+
+const Badge = styled.span`
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	background-color: var(--bright-pink);
+	color: white;
+	font-size: 12px;
+	font-weight: 600;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 `;
